@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ismael-growth.digital/sitemap.xml
