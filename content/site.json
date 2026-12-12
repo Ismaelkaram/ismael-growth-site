@@ -1,0 +1,262 @@
+{
+  "seo": {
+    "description_en": "Ismael Karam, Senior Growth Marketer based in Egypt. Media buying on Meta and LinkedIn, email marketing and deliverability, SEO, and marketing automation with n8n and Zoho CRM for companies in the GCC and remote.",
+    "description_ar": "إسماعيل كرم، مسوّق نمو أول مقيم في مصر. شراء الإعلانات على Meta وLinkedIn، التسويق بالبريد الإلكتروني وضمان الوصول، تحسين محركات البحث، وأتمتة التسويق بـ n8n وZoho CRM لشركات الخليج وعن بُعد."
+  },
+  "contact": {
+    "email": "ismael.karam000@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/ismael-karam-8ba6a7168/",
+    "whatsapp": "201149822822",
+    "whatsapp_message_en": "Hi Ismael, I saw your portfolio and I'd like to talk about a project.",
+    "whatsapp_message_ar": "مرحباً إسماعيل، شاهدت موقعك وأود التحدث عن مشروع."
+  },
+  "text": {
+    "now_label": {
+      "en": "Now:",
+      "ar": "الآن:"
+    },
+    "hero_title": {
+      "en": "I build growth <em>systems</em> that bring B2B companies better leads.",
+      "ar": "أبني <em>أنظمة نمو</em> تجلب للشركات عملاء أفضل."
+    },
+    "hero_intro": {
+      "en": "Senior Growth Marketer based in Egypt, working with companies in the GCC and remotely. Media buying on Meta and LinkedIn, email marketing and deliverability, SEO, and marketing automation with n8n and Zoho CRM.",
+      "ar": "مسوّق نمو أول مقيم في مصر، أعمل مع شركات في الخليج وعن بُعد. شراء الإعلانات على Meta وLinkedIn، التسويق بالبريد الإلكتروني وضمان الوصول، تحسين محركات البحث، وأتمتة التسويق بـ n8n وZoho CRM."
+    },
+    "status": {
+      "en": "Open to new projects and roles",
+      "ar": "متاح لمشاريع وفرص جديدة"
+    },
+    "bubble_hello": {
+      "en": "Hello!",
+      "ar": "أهلاً!"
+    },
+    "note_head": {
+      "en": "growth ideas stored here",
+      "ar": "هنا تُخزَّن أفكار النمو"
+    },
+    "note_beard": {
+      "en": "100% organic beard",
+      "ar": "لحية أصلية 100%"
+    },
+    "what_label": {
+      "en": "What I do",
+      "ar": "ماذا أفعل"
+    },
+    "what_text": {
+      "en": "I connect email, automation, CRM and paid ads into one growth engine, so your marketing stops being scattered tasks and starts bringing real conversations with buyers.",
+      "ar": "أربط البريد الإلكتروني والأتمتة ونظام العملاء والإعلانات في محرك نمو واحد، حتى يتحول تسويقك من مهام متفرقة إلى محادثات حقيقية مع مشترين."
+    },
+    "skills_label": {
+      "en": "Skills",
+      "ar": "المهارات"
+    },
+    "tools_label": {
+      "en": "Tools I work with",
+      "ar": "الأدوات التي أعمل بها"
+    },
+    "how_label": {
+      "en": "How I work",
+      "ar": "طريقة عملي"
+    },
+    "step1_title": {
+      "en": "Audit",
+      "ar": "تشخيص"
+    },
+    "step1_text": {
+      "en": "I review your funnel, tools, data and email setup to find where leads are lost.",
+      "ar": "أراجع رحلة العميل والأدوات والبيانات وإعدادات البريد لأحدد أين تضيع الفرص."
+    },
+    "step2_title": {
+      "en": "Build",
+      "ar": "بناء"
+    },
+    "step2_text": {
+      "en": "I set up the campaigns, automations, CRM flows and landing pages that close those gaps.",
+      "ar": "أبني الحملات والأتمتة ومسارات CRM وصفحات الهبوط التي تسد هذه الفجوات."
+    },
+    "step3_title": {
+      "en": "Optimize",
+      "ar": "تحسين"
+    },
+    "step3_text": {
+      "en": "I track what works, report clearly, and keep improving every week.",
+      "ar": "أتابع ما ينجح، وأقدّم تقارير واضحة، وأستمر في التحسين كل أسبوع."
+    },
+    "work_label": {
+      "en": "Selected work",
+      "ar": "أعمال مختارة"
+    },
+    "work_note": {
+      "en": "Client names are kept confidential.",
+      "ar": "أسماء العملاء تبقى سرية."
+    },
+    "contact_label": {
+      "en": "Contact",
+      "ar": "تواصل"
+    },
+    "contact_title": {
+      "en": "Let's build your <em style=\"color:var(--acc)\">growth engine</em>.",
+      "ar": "لنبنِ <em style=\"color:var(--acc);font-style:normal\">محرك نموك</em> معاً."
+    },
+    "btn_book": {
+      "en": "Book a call",
+      "ar": "احجز مكالمة"
+    },
+    "btn_email": {
+      "en": "Email me",
+      "ar": "راسلني"
+    },
+    "footer_line": {
+      "en": "Cairo, Egypt · Working with the GCC and remote teams",
+      "ar": "القاهرة، مصر · أعمل مع الخليج وفرق عن بُعد"
+    },
+    "nav_skills": {
+      "en": "Skills",
+      "ar": "المهارات"
+    },
+    "nav_approach": {
+      "en": "Approach",
+      "ar": "طريقتي"
+    },
+    "nav_work": {
+      "en": "Work",
+      "ar": "الأعمال"
+    },
+    "nav_talk": {
+      "en": "Let's talk",
+      "ar": "لنتحدث"
+    }
+  },
+  "bubble_lines": [
+    {
+      "en": "Hello!",
+      "ar": "أهلاً!"
+    },
+    {
+      "en": "Your emails? Inbox, not spam.",
+      "ar": "رسائلك تصل للوارد، لا للسبام."
+    },
+    {
+      "en": "I automate the boring stuff.",
+      "ar": "أؤتمت المهام المملة."
+    },
+    {
+      "en": "Yes, the beard is real.",
+      "ar": "نعم، اللحية حقيقية."
+    }
+  ],
+  "now_lines": [
+    {
+      "en": "warming up a fresh inbox",
+      "ar": "أجهّز صندوق بريد جديد"
+    },
+    {
+      "en": "wiring an n8n workflow",
+      "ar": "أبني مسار أتمتة في n8n"
+    },
+    {
+      "en": "untangling a CRM pipeline",
+      "ar": "أرتّب مسار مبيعات في CRM"
+    },
+    {
+      "en": "reading DMARC reports for fun",
+      "ar": "أقرأ تقارير DMARC للتسلية"
+    },
+    {
+      "en": "writing a cold email that gets replies",
+      "ar": "أكتب إيميلاً يحصل على رد"
+    }
+  ],
+  "skills": [
+    {
+      "icon": "speakerphone",
+      "title_en": "Media buying: Meta and LinkedIn B2B ads",
+      "title_ar": "شراء الإعلانات: Meta وLinkedIn",
+      "text_en": "Lead-generation campaigns targeted by job function, seniority and country, in Arabic and English, with budget moved weekly to what converts.",
+      "text_ar": "حملات لجلب العملاء تستهدف المسمى الوظيفي والمستوى والدولة، بالعربية والإنجليزية، مع نقل الميزانية أسبوعياً لما يحقق نتائج."
+    },
+    {
+      "icon": "layout",
+      "title_en": "Landing pages",
+      "title_ar": "صفحات الهبوط",
+      "text_en": "Fast landing pages matched to each campaign, with one clear action and tracking built in.",
+      "text_ar": "صفحات هبوط سريعة تناسب كل حملة، بإجراء واحد واضح وتتبع مدمج."
+    },
+    {
+      "icon": "mail-check",
+      "title_en": "Email marketing and deliverability",
+      "title_ar": "التسويق بالبريد وضمان الوصول",
+      "text_en": "Campaigns and lifecycle emails, plus the domain setup (SPF, DKIM, DMARC) that keeps them out of spam.",
+      "text_ar": "حملات ورسائل دورة حياة العميل، مع إعداد النطاق (SPF وDKIM وDMARC) لتصل الرسائل إلى صندوق الوارد."
+    },
+    {
+      "icon": "send",
+      "title_en": "Cold email outreach",
+      "title_ar": "حملات البريد البارد",
+      "text_en": "B2B outreach sequences with targeted lists, warmed mailboxes and clear, personal messaging.",
+      "text_ar": "سلاسل تواصل B2B بقوائم مستهدفة وصناديق بريد مهيأة ورسائل واضحة وشخصية."
+    },
+    {
+      "icon": "search",
+      "title_en": "SEO and technical audits",
+      "title_ar": "تحسين محركات البحث والفحص التقني",
+      "text_en": "Keyword research, on-page fixes, and weekly technical crawls covering speed, schema, canonical and hreflang.",
+      "text_ar": "بحث الكلمات المفتاحية، وتحسين الصفحات، وفحص تقني أسبوعي للسرعة وSchema وcanonical وhreflang."
+    },
+    {
+      "icon": "topology-star-3",
+      "title_en": "Marketing automation and CRM",
+      "title_ar": "أتمتة التسويق وإدارة العملاء",
+      "text_en": "n8n workflows that connect your tools, route leads into Zoho CRM and replace manual reporting.",
+      "text_ar": "مسارات n8n تربط أدواتك، وتوجّه العملاء إلى Zoho CRM، وتستبدل التقارير اليدوية."
+    }
+  ],
+  "tools": [
+    {
+      "group_en": "Media buying",
+      "group_ar": "شراء الإعلانات",
+      "items": [
+        "Meta Ads Manager",
+        "LinkedIn Campaign Manager",
+        "GTM",
+        "GA4"
+      ]
+    },
+    {
+      "group_en": "Email marketing",
+      "group_ar": "التسويق بالبريد",
+      "items": [
+        "Smartlead",
+        "Instantly",
+        "Apollo",
+        "Mailchimp",
+        "Brevo",
+        "Zoho Campaigns",
+        "SendGrid",
+        "AWS SES"
+      ]
+    },
+    {
+      "group_en": "SEO",
+      "group_ar": "تحسين محركات البحث",
+      "items": [
+        "Search Console",
+        "Semrush",
+        "PageSpeed Insights"
+      ]
+    },
+    {
+      "group_en": "Automation and CRM",
+      "group_ar": "الأتمتة وإدارة العملاء",
+      "items": [
+        "n8n",
+        "Zoho CRM",
+        "HubSpot",
+        "Supabase",
+        "Gemini",
+        "WATI"
+      ]
+    }
+  ]
+}
