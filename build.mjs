@@ -24,13 +24,20 @@ const skillsHtml = site.skills.map((s) => `<article><i class="ti ti-${esc(s.icon
 const toolsHtml = site.tools.map((g) => `<div><h3>${pair(g.group_en, g.group_ar)}</h3><ul>${(g.items || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
 
 const L = { live: ['Live', 'يعمل حالياً'], built: ['Built and tested', 'مبني ومُختبر'], testing: ['In testing', 'قيد الاختبار'], demo: ['Demo project', 'مشروع تجريبي'] };
-const tags = (w) => `<div class="tg">${(w.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div>`;
-const workHtml = (prefix) => projects.map((w) => {
-  if (w.status === 'coming-soon') {
-    return `<article class="soon-card">${tags(w)}<h3 style="margin-top:14px">${pair(w.title_en, w.title_ar)}</h3><span class="soon">${pair('Case study coming soon', 'دراسة الحالة قريباً')}</span></article>`;
-  }
-  const row = (en, ar, ven, var_, cls = '') => (ven ? `<div><dt>${pair(en, ar)}</dt><dd${cls}>${pair(ven, var_)}</dd></div>` : '');
-  return `<article>${w.cover ? `<div class="cv"><img src="${prefix}${esc(w.cover.replace(/^\//, ''))}" alt="${esc(w.title_en)}" loading="lazy"></div>` : ''}<div class="bd"><span class="st ${w.status === 'live' ? 'live' : ''}">${pair(...(L[w.status] || ['', '']))}</span><h3>${pair(w.title_en, w.title_ar)}</h3><dl>${row('The problem', 'المشكلة', w.problem_en, w.problem_ar)}${row('The targeting hook', 'فكرة الاستهداف', w.hook_en, w.hook_ar)}${row('What I built', 'ما بنيته', w.solution_en, w.solution_ar)}${row('Results', 'النتائج', w.results_en, w.results_ar, ' class="rs"')}</dl>${tags(w)}</div></article>`;
+const groups = site.work_groups || [];
+const workHtml = (prefix) => groups.map((g) => {
+  const items = projects.filter((w) => (w.group || 'automation') === g.id);
+  if (!items.length) return '';
+  const shots = items.filter((w) => w.cover && w.status !== 'coming-soon');
+  const img = (w) => `${prefix}${esc(w.cover.replace(/^\//, ''))}`;
+  const gallery = shots.length ? `<div class="gal"><div><div class="cv"><img src="${img(shots[0])}" alt="${esc(shots[0].title_en)}" loading="lazy"></div>${shots.length > 1 ? `<div class="th">${shots.map((w, i) => `<button type="button" data-src="${img(w)}" data-id="${esc(w.id)}" aria-label="${esc(w.title_en)}"${i ? '' : ' aria-current="true"'}><img src="${img(w)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div></div>` : '';
+  const line = (en, ar, ven, var_, cls = '') => (ven ? `<div${cls}><dt>${pair(en, ar)}</dt><dd>${pair(ven, var_)}</dd></div>` : '');
+  const list = items.map((w) => {
+    if (w.status === 'coming-soon') return `<li class="pj soon-pj"><h4>${pair(w.title_en, w.title_ar)}</h4><span class="soon">${pair('Case study coming soon', 'دراسة الحالة قريباً')}</span></li>`;
+    return `<li class="pj"${w.cover ? ` data-src="${img(w)}" data-id="${esc(w.id)}"` : ''}><div class="pjh"><h4>${pair(w.title_en, w.title_ar)}</h4><span class="st ${w.status === 'live' ? 'live' : ''}">${pair(...(L[w.status] || ['', '']))}</span></div><dl>${line('The problem', 'المشكلة', w.problem_en, w.problem_ar)}${line('The targeting hook', 'فكرة الاستهداف', w.hook_en, w.hook_ar)}${line('What I built', 'ما بنيته', w.solution_en, w.solution_ar)}${line('Results', 'النتائج', w.results_en, w.results_ar, ' class="rs"')}</dl></li>`;
+  }).join('');
+  const allTags = [...new Set(items.flatMap((w) => w.tags || []))];
+  return `<article class="grp${gallery ? '' : ' nogal'}">${gallery}<div class="bd"><div class="gh"><i class="ti ti-${esc(g.icon)}" aria-hidden="true"></i><div><h3>${pair(g.title_en, g.title_ar)}</h3><p>${pair(g.text_en, g.text_ar)}</p></div><span class="ct">${items.length}</span></div><ul class="pjs">${list}</ul><div class="tg">${allTags.map((t) => `<span>${esc(t)}</span>`).join('')}</div></div></article>`;
 }).join('');
 
 const c = site.contact || {};
@@ -42,6 +49,8 @@ function render(lang) {
   let h = tpl;
   for (const [k, v] of Object.entries(site.text)) h = h.split(`{{${k}}}`).join(pair(v.en, v.ar, rich));
   h = h.replace('{{@skills}}', skillsHtml).replace('{{@tools}}', toolsHtml).replace('{{@work}}', workHtml(prefix));
+  const ill = site.hero_visual === 'illustration';
+  h = h.split('{{@hero_src}}').join(prefix + (ill ? 'images/ismael-avatar.svg' : 'images/ismael-cut.webp')).replace('{{@hero_cls}}', ill ? ' ill' : '');
   h = h.split('{{@email}}').join(esc(c.email)).split('{{@linkedin}}').join(esc(c.linkedin));
   h = h.replace('{{@whatsapp_btn}}', waNum ? `<a class="btn" data-ev="whatsapp" href="${esc(waLink(lang))}"><i class="ti ti-brand-whatsapp"></i>WhatsApp</a>` : '');
   h = h.replace('{{@whatsapp_float}}', waNum ? `<a class="wa" data-ev="whatsapp_float" href="${esc(waLink(lang))}" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>` : '');
