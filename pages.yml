@@ -1,0 +1,262 @@
+media:
+  input: static/images
+  output: /images
+
+content:
+  - name: site
+    label: Website (text, contact, skills, tools)
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: email, label: Email, type: string }
+          - { name: linkedin, label: LinkedIn URL, type: string }
+          - { name: whatsapp, label: "WhatsApp number (international, e.g. 201001234567). Leave empty to hide", type: string }
+          - { name: whatsapp_message_en, label: WhatsApp pre-filled message (English), type: string }
+          - { name: whatsapp_message_ar, label: WhatsApp pre-filled message (Arabic), type: string }
+      - name: seo
+        label: SEO (Google description)
+        type: object
+        fields:
+          - { name: description_en, label: Description (English), type: text }
+          - { name: description_ar, label: Description (Arabic), type: text }
+      - name: text
+        label: Page text
+        type: object
+        fields:
+          - name: now_label
+            label: "Header ticker label"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: hero_title
+            label: "Hero headline (wrap the accent word in <em>…</em>)"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: hero_intro
+            label: "Hero intro"
+            type: object
+            fields:
+              - { name: en, label: English, type: text }
+              - { name: ar, label: Arabic, type: text }
+          - name: status
+            label: "Availability badge"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: bubble_hello
+            label: "Speech bubble first line"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: note_head
+            label: "Photo note (head)"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: note_beard
+            label: "Photo note (beard)"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: what_label
+            label: "What I do — label"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: what_text
+            label: "What I do — sentence"
+            type: object
+            fields:
+              - { name: en, label: English, type: text }
+              - { name: ar, label: Arabic, type: text }
+          - name: skills_label
+            label: "Skills — label"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: tools_label
+            label: "Tools — label"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: how_label
+            label: "How I work — label"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: step1_title
+            label: "Step 1 title"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: step1_text
+            label: "Step 1 text"
+            type: object
+            fields:
+              - { name: en, label: English, type: text }
+              - { name: ar, label: Arabic, type: text }
+          - name: step2_title
+            label: "Step 2 title"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: step2_text
+            label: "Step 2 text"
+            type: object
+            fields:
+              - { name: en, label: English, type: text }
+              - { name: ar, label: Arabic, type: text }
+          - name: step3_title
+            label: "Step 3 title"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: step3_text
+            label: "Step 3 text"
+            type: object
+            fields:
+              - { name: en, label: English, type: text }
+              - { name: ar, label: Arabic, type: text }
+          - name: work_label
+            label: "Work — label"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: work_note
+            label: "Work — note under projects"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: contact_label
+            label: "Contact — label"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: contact_title
+            label: "Contact headline"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: btn_book
+            label: "Book a call button"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: btn_email
+            label: "Email button"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: footer_line
+            label: "Footer line"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: nav_skills
+            label: "Menu: Skills"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: nav_approach
+            label: "Menu: Approach"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: nav_work
+            label: "Menu: Work"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+          - name: nav_talk
+            label: "Menu: Let's talk"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
+      - name: bubble_lines
+        label: Speech bubble lines (rotate every 3 seconds)
+        type: object
+        list: true
+        fields:
+          - { name: en, label: English, type: string }
+          - { name: ar, label: Arabic, type: string }
+      - name: now_lines
+        label: '"Now:" ticker lines'
+        type: object
+        list: true
+        fields:
+          - { name: en, label: English, type: string }
+          - { name: ar, label: Arabic, type: string }
+      - name: skills
+        label: Skills
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: "Icon name (from tabler.io/icons, e.g. mail-check)", type: string }
+          - { name: title_en, label: Title (English), type: string }
+          - { name: title_ar, label: Title (Arabic), type: string }
+          - { name: text_en, label: Text (English), type: text }
+          - { name: text_ar, label: Text (Arabic), type: text }
+      - name: tools
+        label: Tools
+        type: object
+        list: true
+        fields:
+          - { name: group_en, label: Group (English), type: string }
+          - { name: group_ar, label: Group (Arabic), type: string }
+          - { name: items, label: Tools, type: string, list: true }
+
+  - name: projects
+    label: Projects (case studies)
+    type: file
+    path: content/projects.json
+    format: json
+    list: true
+    fields:
+      - { name: id, label: "ID (short, no spaces)", type: string }
+      - name: status
+        label: Status
+        type: select
+        options:
+          values: [live, built, testing, demo, coming-soon]
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: cover, label: Screenshot, type: image }
+      - { name: title_en, label: Title (English), type: string }
+      - { name: title_ar, label: Title (Arabic), type: string }
+      - { name: problem_en, label: Problem (English), type: text }
+      - { name: problem_ar, label: Problem (Arabic), type: text }
+      - { name: hook_en, label: "Hook / targeting idea (English, optional)", type: text }
+      - { name: hook_ar, label: "Hook / targeting idea (Arabic, optional)", type: text }
+      - { name: solution_en, label: What I built (English), type: text }
+      - { name: solution_ar, label: What I built (Arabic), type: text }
+      - { name: results_en, label: "Results (English, optional — real numbers only)", type: text }
+      - { name: results_ar, label: "Results (Arabic, optional)", type: text }
