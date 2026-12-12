@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Illustration of Ismael">
+<style>
+.k{fill:#120f0c}.s{fill:#efe6d3}.ln{fill:none;stroke:#120f0c;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+#head{transform-origin:200px 250px;animation:tilt 6s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+#brows{animation:brow 6s ease-in-out infinite}
+#body{animation:breathe 4s ease-in-out infinite;transform-origin:200px 400px}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}60%{transform:rotate(2deg)}}
+@keyframes brow{0%,40%,55%,100%{transform:translateY(0)}45%,50%{transform:translateY(-6px)}}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.015)}}
+@media (prefers-reduced-motion:reduce){#head,.eye,#brows,#body{animation:none}}
+</style>
+<path d="M70 210c-10-90 60-170 150-160s140 80 120 170-40 150-140 150S80 300 70 210z" fill="#e8a33d"/>
+<g id="body">
+ <path d="M44 400c4-74 44-118 104-132l52 26 52-26c60 14 100 58 104 132z" fill="#7a2e35" stroke="#120f0c" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M148 268c10 34 28 60 52 72 24-12 42-38 52-72l-14-6c-8 22-22 40-38 48-16-8-30-26-38-48z" class="k"/>
+ <path d="M126 282c-18 20-24 50-22 118M274 282c18 20 24 50 22 118" class="ln" stroke="#5c1f26"/>
+ <path d="M170 300v54M230 300v54" class="ln"/>
+ <circle cx="170" cy="360" r="6" class="k"/><circle cx="230" cy="360" r="6" class="k"/>
+</g>
+<g id="head">
+ <path d="M168 236h64v40h-64z" class="s" stroke="#120f0c" stroke-width="7"/>
+ <ellipse cx="114" cy="168" rx="18" ry="24" class="s" stroke="#120f0c" stroke-width="7"/>
+ <ellipse cx="286" cy="168" rx="18" ry="24" class="s" stroke="#120f0c" stroke-width="7"/>
+ <path d="M118 150c-2-66 36-104 82-104s84 38 82 104c-2 30-6 52-14 70H132c-8-18-12-40-14-70z" class="s" stroke="#120f0c" stroke-width="7"/>
+ <path d="M122 128c-2 14-2 24 0 34l8-2c-2-12-2-22 2-32zM278 128c2 14 2 24 0 34l-8-2c2-12 2-22-2-32z" class="k"/>
+ <path d="M166 74c14-8 30-10 44-8" class="ln" stroke-width="5" opacity=".35"/>
+ <path d="M124 176c0 70 36 108 76 108s76-38 76-108c-8 18-20 26-32 26-14-10-30-12-44-12s-30 2-44 12c-12 0-24-8-32-26z" class="k"/>
+ <path d="M168 210c10 14 54 14 64 0-4 22-18 32-32 32s-28-10-32-32z" fill="#fff" stroke="#120f0c" stroke-width="5" stroke-linejoin="round"/>
+ <g id="brows"><path d="M144 132c10-8 26-10 38-4M218 128c12-6 28-4 38 4" class="ln" stroke-width="10"/></g>
+ <ellipse class="eye k" cx="164" cy="156" rx="8" ry="10"/>
+ <ellipse class="eye k" cx="236" cy="156" rx="8" ry="10"/>
+ <path d="M200 158c-4 14-8 22-4 26 4 2 10 2 14 0" class="ln" stroke-width="5"/>
+</g>
+</svg>
