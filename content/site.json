@@ -1,14 +1,14 @@
 {
-  "seo": {
-    "description_en": "Ismael Karam, Senior Growth Marketer based in Egypt. Media buying on Meta and LinkedIn, email marketing and deliverability, SEO, and marketing automation with n8n and Zoho CRM for companies in the GCC and remote.",
-    "description_ar": "إسماعيل كرم، مسوّق نمو أول مقيم في مصر. شراء الإعلانات على Meta وLinkedIn، التسويق بالبريد الإلكتروني وضمان الوصول، تحسين محركات البحث، وأتمتة التسويق بـ n8n وZoho CRM لشركات الخليج وعن بُعد."
-  },
   "contact": {
     "email": "ismael.karam000@gmail.com",
     "linkedin": "https://www.linkedin.com/in/ismael-karam-8ba6a7168/",
     "whatsapp": "201149822822",
     "whatsapp_message_en": "Hi Ismael, I saw your portfolio and I'd like to talk about a project.",
     "whatsapp_message_ar": "مرحباً إسماعيل، شاهدت موقعك وأود التحدث عن مشروع."
+  },
+  "seo": {
+    "description_en": "Ismael Karam, Senior Growth Marketer based in Egypt. Media buying on Meta and LinkedIn, email marketing and deliverability, SEO, and marketing automation with n8n and Zoho CRM for companies in the GCC and remote.",
+    "description_ar": "إسماعيل كرم، مسوّق نمو أول مقيم في مصر. شراء الإعلانات على Meta وLinkedIn، التسويق بالبريد الإلكتروني وضمان الوصول، تحسين محركات البحث، وأتمتة التسويق بـ n8n وZoho CRM لشركات الخليج وعن بُعد."
   },
   "text": {
     "now_label": {
@@ -254,7 +254,6 @@
         "Zoho CRM",
         "HubSpot",
         "Supabase",
-        "Gemini",
         "WATI"
       ]
     }
