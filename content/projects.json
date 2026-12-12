@@ -18,7 +18,8 @@
     "results_en": "Last 6 months: 336 leads (about 56 a month) at AED 29 per lead, from 226,000+ impressions and 2,200+ clicks.",
     "results_ar": "آخر 6 أشهر: 336 عميلاً محتملاً (نحو 56 شهرياً) بتكلفة 29 درهماً للعميل، من أكثر من 226 ألف ظهور و2,200 نقرة.",
     "hook_en": "Instead of targeting \"companies\", target the person who books the training: HR, L&D, Quality, Procurement and Oil & Gas managers at Senior level and above, one ad set per country and language.",
-    "hook_ar": "بدلاً من استهداف \"الشركات\"، نستهدف الشخص الذي يحجز التدريب: مديري الموارد البشرية والتطوير والجودة والمشتريات والنفط والغاز من المستوى الأول فما فوق، بمجموعة إعلانية لكل دولة ولغة."
+    "hook_ar": "بدلاً من استهداف \"الشركات\"، نستهدف الشخص الذي يحجز التدريب: مديري الموارد البشرية والتطوير والجودة والمشتريات والنفط والغاز من المستوى الأول فما فوق، بمجموعة إعلانية لكل دولة ولغة.",
+    "group": "media"
   },
   {
     "id": "meta-ads",
@@ -32,7 +33,8 @@
     "problem_en": "",
     "problem_ar": "",
     "solution_en": "",
-    "solution_ar": ""
+    "solution_ar": "",
+    "group": "media"
   },
   {
     "id": "reply-router",
@@ -49,7 +51,8 @@
     "problem_en": "Replies from more than ten cold-email sending domains were scattered across inboxes and buried under auto-replies, out-of-office messages and DMARC reports.",
     "problem_ar": "الردود القادمة من أكثر من عشرة نطاقات إرسال كانت متفرقة بين صناديق البريد، وتضيع وسط الردود الآلية ورسائل الإجازة وتقارير DMARC.",
     "solution_en": "An n8n webhook receives every reply, filters out auto-replies, bounces and DMARC reports, removes duplicates, and forwards only real replies to the sales inbox with the campaign and mailbox attached, so the team answers in one click.",
-    "solution_ar": "Webhook في n8n يستقبل كل رد، ويستبعد الردود الآلية والمرتدة وتقارير DMARC والمكرر، ثم يرسل الردود الحقيقية فقط إلى بريد المبيعات مع اسم الحملة وصندوق الإرسال، ليرد الفريق بضغطة واحدة."
+    "solution_ar": "Webhook في n8n يستقبل كل رد، ويستبعد الردود الآلية والمرتدة وتقارير DMARC والمكرر، ثم يرسل الردود الحقيقية فقط إلى بريد المبيعات مع اسم الحملة وصندوق الإرسال، ليرد الفريق بضغطة واحدة.",
+    "group": "email"
   },
   {
     "id": "seo-crawler",
@@ -66,7 +69,8 @@
     "problem_en": "Technical SEO problems were found late, one page at a time.",
     "problem_ar": "مشاكل SEO التقنية كانت تُكتشف متأخرة، صفحة بصفحة.",
     "solution_en": "Every Saturday the workflow reads each site's sitemap, checks titles, meta descriptions, H1, canonical, status codes, schema and hreflang, runs PageSpeed on the top pages, and stores the results for the dashboard.",
-    "solution_ar": "كل سبت يقرأ المسار خريطة كل موقع، ويفحص العناوين والوصف وH1 وcanonical وأكواد الحالة وSchema وhreflang، ويقيس سرعة أهم الصفحات بـ PageSpeed، ويحفظ النتائج للوحة المتابعة."
+    "solution_ar": "كل سبت يقرأ المسار خريطة كل موقع، ويفحص العناوين والوصف وH1 وcanonical وأكواد الحالة وSchema وhreflang، ويقيس سرعة أهم الصفحات بـ PageSpeed، ويحفظ النتائج للوحة المتابعة.",
+    "group": "seo"
   },
   {
     "id": "data-sync",
@@ -84,7 +88,8 @@
     "problem_en": "Performance reports were put together by hand from Search Console, GA4 and Meta Ads, so numbers were late and inconsistent.",
     "problem_ar": "تقارير الأداء كانت تُجمع يدوياً من Search Console وGA4 وMeta Ads، فتتأخر الأرقام وتختلف.",
     "solution_en": "A scheduled n8n workflow pulls each client's Search Console, GA4 and Meta data every night into one database that feeds a live dashboard. Adding a new client is one row.",
-    "solution_ar": "مسار مجدول في n8n يسحب كل ليلة بيانات Search Console وGA4 وMeta لكل عميل إلى قاعدة بيانات واحدة تغذي لوحة متابعة حية. إضافة عميل جديد تحتاج سطراً واحداً."
+    "solution_ar": "مسار مجدول في n8n يسحب كل ليلة بيانات Search Console وGA4 وMeta لكل عميل إلى قاعدة بيانات واحدة تغذي لوحة متابعة حية. إضافة عميل جديد تحتاج سطراً واحداً.",
+    "group": "seo"
   },
   {
     "id": "form-attribution",
@@ -101,7 +106,8 @@
     "problem_en": "Leads from website forms reached the CRM with no way to tell whether they came from cold email, ads or organic search.",
     "problem_ar": "العملاء القادمون من نماذج الموقع كانوا يصلون إلى CRM دون معرفة إن كانوا من البريد البارد أو الإعلانات أو البحث.",
     "solution_en": "Google Tag Manager sends each submission to n8n, which validates it, checks the email against cold-email campaigns, reads UTM tags, and creates or updates the lead in Zoho CRM without overwriting existing notes.",
-    "solution_ar": "يرسل Google Tag Manager كل طلب إلى n8n، الذي يتحقق منه ويبحث عن البريد في حملات التواصل ويقرأ وسوم UTM، ثم ينشئ العميل أو يحدّثه في Zoho CRM دون مسح ملاحظاته السابقة."
+    "solution_ar": "يرسل Google Tag Manager كل طلب إلى n8n، الذي يتحقق منه ويبحث عن البريد في حملات التواصل ويقرأ وسوم UTM، ثم ينشئ العميل أو يحدّثه في Zoho CRM دون مسح ملاحظاته السابقة.",
+    "group": "email"
   },
   {
     "id": "ai-intake",
@@ -117,6 +123,7 @@
     "problem_en": "Project requests arrived as emails, PDFs and Word files and had to be read and sorted by hand before a manager could assign them.",
     "problem_ar": "طلبات المشاريع كانت تصل كرسائل وملفات PDF وWord، وتُقرأ وتُرتب يدوياً قبل أن يوزعها المدير.",
     "solution_en": "A form accepts the request or file, n8n extracts the text, Gemini pulls out the key fields against a fixed schema, and the request is created in Zoho CRM ready to assign.",
-    "solution_ar": "نموذج يستقبل الطلب أو الملف، ويستخرج n8n النص، ثم يستخلص Gemini الحقول المهمة وفق قالب ثابت، ويُنشأ الطلب في Zoho CRM جاهزاً للتوزيع."
+    "solution_ar": "نموذج يستقبل الطلب أو الملف، ويستخرج n8n النص، ثم يستخلص Gemini الحقول المهمة وفق قالب ثابت، ويُنشأ الطلب في Zoho CRM جاهزاً للتوزيع.",
+    "group": "automation"
   }
 ]
