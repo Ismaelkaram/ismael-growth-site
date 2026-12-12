@@ -6,6 +6,14 @@ const site = JSON.parse(readFileSync('content/site.json', 'utf8'));
 const projects = JSON.parse(readFileSync('content/projects.json', 'utf8'));
 const tpl = readFileSync('template.html', 'utf8');
 
+const iconCache = {};
+const iconSvg = (name) => {
+  if (!(name in iconCache)) {
+    const f = `icons/${name}.svg`;
+    iconCache[name] = existsSync(f) ? readFileSync(f, 'utf8').replace(/\s*\n\s*/g, ' ').replace(/ class="[^"]*"/, '').replace(/width="24"/, 'width="1em"').replace(/height="24"/, 'height="1em"').replace('<svg', '<svg aria-hidden="true"') : '';
+  }
+  return iconCache[name];
+};
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Text fields may contain <em>…</em> for the accent word; everything else is escaped.
 const rich = (t) => esc(t).replace(/&lt;em&gt;/g, '<em>').replace(/&lt;\/em&gt;/g, '</em>').replace(/&lt;em style=&quot;([^&]*)&quot;&gt;/g, '<em style="$1">');
@@ -38,6 +46,7 @@ function render(lang) {
   h = h.replace('{{@whatsapp_btn}}', waNum ? `<a class="btn" data-ev="whatsapp" href="${esc(waLink(lang))}"><i class="ti ti-brand-whatsapp"></i>WhatsApp</a>` : '');
   h = h.replace('{{@whatsapp_float}}', waNum ? `<a class="wa" data-ev="whatsapp_float" href="${esc(waLink(lang))}" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>` : '');
   h = h.replace('/*SITE*/', JSON.stringify({ contact: { email: c.email }, bubble_lines: site.bubble_lines, now_lines: site.now_lines }).replace(/</g, '\\u003c'));
+  h = h.replace(/<i class="ti ti-([a-z0-9-]+)"([^>]*)><\/i>/g, (m, n, rest) => `<i class="ti ti-${n}"${rest}>${iconSvg(n)}</i>`);
   if (/\{\{[@a-z_]+\}\}/.test(h)) throw new Error('Unfilled placeholder: ' + h.match(/\{\{[@a-z_]+\}\}/)[0]);
   if (lang === 'ar') {
     const R = [
