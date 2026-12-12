@@ -9,6 +9,11 @@ content:
     path: content/site.json
     format: json
     fields:
+      - name: hero_visual
+        label: "Hero image: your photo or the animated illustration"
+        type: select
+        options:
+          values: [photo, illustration]
       - name: contact
         label: Contact
         type: object
@@ -226,6 +231,17 @@ content:
           - { name: title_ar, label: Title (Arabic), type: string }
           - { name: text_en, label: Text (English), type: text }
           - { name: text_ar, label: Text (Arabic), type: text }
+      - name: work_groups
+        label: Project groups (one row each, in this order)
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "ID (used by projects: media, email, seo, automation…)", type: string }
+          - { name: icon, label: "Icon name (tabler.io/icons)", type: string }
+          - { name: title_en, label: Title (English), type: string }
+          - { name: title_ar, label: Title (Arabic), type: string }
+          - { name: text_en, label: Short line (English), type: text }
+          - { name: text_ar, label: Short line (Arabic), type: text }
       - name: tools
         label: Tools
         type: object
@@ -243,6 +259,7 @@ content:
     list: true
     fields:
       - { name: id, label: "ID (short, no spaces)", type: string }
+      - { name: group, label: "Group ID (media, email, seo, automation)", type: string }
       - name: status
         label: Status
         type: select
