@@ -21,8 +21,16 @@
       "ar": "أبني <em>أنظمة نمو</em> تجلب للشركات عملاء أفضل."
     },
     "hero_intro": {
-      "en": "Senior Growth Marketer based in Egypt, working with companies in the GCC and remotely. Media buying on Meta and LinkedIn, email marketing and deliverability, SEO, and marketing automation with n8n and Zoho CRM.",
-      "ar": "مسوّق نمو أول مقيم في مصر، أعمل مع شركات في الخليج وعن بُعد. شراء الإعلانات على Meta وLinkedIn، التسويق بالبريد الإلكتروني وضمان الوصول، تحسين محركات البحث، وأتمتة التسويق بـ n8n وZoho CRM."
+      "en": "Senior Growth Marketer based in Egypt, working with companies in the GCC and remotely. I connect Meta and LinkedIn ads, email, SEO and automation into one system that brings real conversations with buyers.",
+      "ar": "مسوّق نمو أول مقيم في مصر، أعمل مع شركات في الخليج وعن بُعد. أربط إعلانات Meta وLinkedIn والبريد الإلكتروني وSEO والأتمتة في نظام واحد يجلب محادثات حقيقية مع المشترين."
+    },
+    "btn_whatsapp": {
+      "en": "Message on WhatsApp",
+      "ar": "راسلني على واتساب"
+    },
+    "btn_hero_work": {
+      "en": "See my work",
+      "ar": "شاهد أعمالي"
     },
     "status": {
       "en": "Open to new projects and roles",
@@ -45,8 +53,8 @@
       "ar": "ماذا أفعل"
     },
     "what_text": {
-      "en": "I connect email, automation, CRM and paid ads into one growth engine, so your marketing stops being scattered tasks and starts bringing real conversations with buyers.",
-      "ar": "أربط البريد الإلكتروني والأتمتة ونظام العملاء والإعلانات في محرك نمو واحد، حتى يتحول تسويقك من مهام متفرقة إلى محادثات حقيقية مع مشترين."
+      "en": "The goal is simple: fewer scattered tasks, fewer lost leads, and a steady flow of conversations your sales team can work with every week.",
+      "ar": "الهدف بسيط: مهام متفرقة أقل، وفرص لا تضيع، وتدفق ثابت من المحادثات يعمل عليه فريق المبيعات كل أسبوع."
     },
     "skills_label": {
       "en": "Skills",
@@ -65,24 +73,24 @@
       "ar": "تشخيص"
     },
     "step1_text": {
-      "en": "I review your funnel, tools, data and email setup to find where leads are lost.",
-      "ar": "أراجع رحلة العميل والأدوات والبيانات وإعدادات البريد لأحدد أين تضيع الفرص."
+      "en": "I review your funnel, tools, data and email setup to find exactly where leads are getting lost or delayed.",
+      "ar": "أراجع رحلة العميل والأدوات والبيانات وإعدادات البريد لأحدد بدقة أين تضيع الفرص أو تتأخر."
     },
     "step2_title": {
       "en": "Build",
       "ar": "بناء"
     },
     "step2_text": {
-      "en": "I set up the campaigns, automations, CRM flows and landing pages that close those gaps.",
-      "ar": "أبني الحملات والأتمتة ومسارات CRM وصفحات الهبوط التي تسد هذه الفجوات."
+      "en": "I set up the campaigns, automations, CRM flows and landing pages that close those gaps and turn marketing into a working growth system.",
+      "ar": "أبني الحملات والأتمتة ومسارات CRM وصفحات الهبوط التي تسد هذه الفجوات وتحوّل التسويق إلى نظام نمو يعمل."
     },
     "step3_title": {
       "en": "Optimize",
       "ar": "تحسين"
     },
     "step3_text": {
-      "en": "I track what works, report clearly, and keep improving every week.",
-      "ar": "أتابع ما ينجح، وأقدّم تقارير واضحة، وأستمر في التحسين كل أسبوع."
+      "en": "I track what works, report clearly every week, and keep improving the system so results compound over time.",
+      "ar": "أتابع ما ينجح، وأقدّم تقريراً واضحاً كل أسبوع، وأستمر في تحسين النظام حتى تتراكم النتائج مع الوقت."
     },
     "work_label": {
       "en": "Selected work",
@@ -97,16 +105,16 @@
       "ar": "تواصل"
     },
     "contact_title": {
-      "en": "Let's build your <em style=\"color:var(--acc)\">growth engine</em>.",
-      "ar": "لنبنِ <em style=\"color:var(--acc);font-style:normal\">محرك نموك</em> معاً."
+      "en": "Ready to improve your <em style=\"color:var(--acc)\">lead system</em>?",
+      "ar": "جاهز لتحسين <em style=\"color:var(--acc);font-style:normal\">نظام جلب العملاء</em> لديك؟"
     },
-    "btn_book": {
-      "en": "Book a call",
-      "ar": "احجز مكالمة"
+    "contact_text": {
+      "en": "I'm taking on new projects and roles. WhatsApp is the fastest way to reach me.",
+      "ar": "متاح حالياً لمشاريع وفرص جديدة، والواتساب أسرع طريقة للتواصل معي."
     },
     "btn_email": {
-      "en": "Email me",
-      "ar": "راسلني"
+      "en": "Send email",
+      "ar": "أرسل بريداً"
     },
     "footer_line": {
       "en": "Cairo, Egypt · Working with the GCC and remote teams",
@@ -292,5 +300,6 @@
       "text_en": "Manual intake and sorting turned into workflows that run on their own.",
       "text_ar": "تحويل الاستقبال والفرز اليدوي إلى مسارات تعمل وحدها."
     }
-  ]
+  ],
+  "testimonials": []
 }

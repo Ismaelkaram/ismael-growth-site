@@ -34,7 +34,8 @@
     "problem_ar": "",
     "solution_en": "",
     "solution_ar": "",
-    "group": "media"
+    "group": "media",
+    "hidden": true
   },
   {
     "id": "reply-router",
