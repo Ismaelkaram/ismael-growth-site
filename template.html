@@ -57,8 +57,6 @@ section{border-top:1px solid var(--line);padding:96px 0}
 <style>
 #load{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:50;transition:opacity .6s,visibility .6s}
 #load.done{opacity:0;visibility:hidden}
-#load .sig{animation:rise 1s ease-out both}
-@keyframes rise{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 .sig{display:inline-flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none}
 .sig b{font:700 30px/1.2 "Aref Ruqaa",serif;color:var(--ink);position:relative}
 .sig b::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--acc);top:6px;inset-inline-start:-10px}
@@ -91,14 +89,15 @@ html[lang=ar] .now{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px}
 </div></header>
 
 <style>
-#top{position:relative;padding:72px 0 96px;overflow:hidden}
+#top{position:relative;padding:40px 0 120px;overflow:hidden}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center}
 .ghost{position:absolute;font:700 clamp(150px,24vw,320px)/1 "Aref Ruqaa",serif;color:var(--ink);opacity:.04;inset-inline-start:-1%;bottom:-40px;pointer-events:none;user-select:none;white-space:nowrap}
-h1{font-size:clamp(44px,6.4vw,84px);line-height:1.02;letter-spacing:-.01em}
-html[lang=ar] h1{line-height:1.25;font-size:clamp(38px,5.4vw,70px)}
+h1{font-size:clamp(40px,min(5.4vw,8.6vh),76px);line-height:1.02;letter-spacing:-.01em}
+html[lang=ar] h1{line-height:1.25;font-size:clamp(36px,min(4.8vw,7.6vh),66px)}
 h1 em{font-style:italic;color:var(--acc)}
 html[lang=ar] h1 em{font-style:normal}
-.intro{color:var(--mut);font-size:18px;max-width:34em;margin:28px 0 0}
+.intro{color:var(--mut);font-size:18px;max-width:34em;margin:22px 0 0}
+@media(min-width:821px){.card{max-width:min(100%,60vh);margin-inline:auto;width:100%}}
 .hcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hcta .btn{min-height:48px;padding:0 22px}
 .status{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:8px 16px}
