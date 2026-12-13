@@ -9,6 +9,47 @@ content:
     path: content/site.json
     format: json
     fields:
+      - name: theme
+        label: "Theme — colors, fonts, sizes and logo"
+        type: object
+        fields:
+          - { name: bg, label: "Background — color code like #e8a33d", type: string }
+          - { name: surface, label: "Cards / boxes background — color code like #e8a33d", type: string }
+          - { name: line, label: "Borders and lines — color code like #e8a33d", type: string }
+          - { name: text, label: "Main text — color code like #e8a33d", type: string }
+          - { name: muted, label: "Secondary text — color code like #e8a33d", type: string }
+          - { name: accent, label: "Accent (buttons, highlights) — color code like #e8a33d", type: string }
+          - { name: accent_text, label: "Text on accent buttons — color code like #e8a33d", type: string }
+          - name: font_heading
+            label: "Headings font (English)"
+            type: select
+            options:
+              values: [Instrument Serif, Playfair Display, DM Serif Display, Fraunces, Cormorant Garamond, Space Grotesk, Sora, Syne, Inter, Manrope, Poppins]
+          - name: font_body
+            label: "Body text font (English)"
+            type: select
+            options:
+              values: [Inter, Manrope, DM Sans, Plus Jakarta Sans, Work Sans, Source Sans 3, Poppins, Space Grotesk, Sora]
+          - name: font_arabic
+            label: "Arabic font (headings and text)"
+            type: select
+            options:
+              values: [IBM Plex Sans Arabic, Cairo, Tajawal, Almarai, Noto Kufi Arabic, Readex Pro, Rubik, Alexandria]
+          - name: font_logo
+            label: "Logo / big background name font"
+            type: select
+            options:
+              values: [Aref Ruqaa, Reem Kufi, Lalezar, Amiri, El Messiri, Marhey, Rakkas, Cairo, Playfair Display]
+          - name: font_note
+            label: "Handwritten notes font (English)"
+            type: select
+            options:
+              values: [Caveat, Kalam, Patrick Hand, Gloria Hallelujah, Shadows Into Light]
+          - { name: radius, label: "Corner roundness of cards (0 = square, 22 = current, max 40)", type: number }
+          - { name: heading_size, label: "Big headline size in % (100 = current, 60–140)", type: number }
+          - { name: logo_ar, label: "Logo — Arabic text", type: string }
+          - { name: logo_en, label: "Logo — English text under it", type: string }
+          - { name: logo_image, label: "Logo image (optional — replaces the text logo)", type: image }
       - name: hero_visual
         label: "Hero image: your photo or the animated illustration"
         type: select
