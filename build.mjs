@@ -28,6 +28,29 @@ const skillsHtml = site.skills.map((s) => `<article><i class="ti ti-${esc(s.icon
 const toolsHtml = site.tools.map((g) => `<div><h3>${pair(g.group_en, g.group_ar)}</h3><ul>${(g.items || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
 
 const L = { live: ['Live', 'يعمل حالياً'], built: ['Built and tested', 'مبني ومُختبر'], testing: ['In testing', 'قيد الاختبار'], demo: ['Demo project', 'مشروع تجريبي'] };
+
+// ---- Theme (colors, fonts, sizes, logo) — edited from the dashboard ----
+const FONTS = {
+  // English headings
+  'Instrument Serif': 'ital@0;1', 'Playfair Display': 'ital,wght@0,400;0,600;1,400', 'DM Serif Display': 'ital@0;1', 'Fraunces': 'ital,wght@0,400;0,600;1,400', 'Cormorant Garamond': 'ital,wght@0,500;0,700;1,500', 'Space Grotesk': 'wght@400;600', 'Sora': 'wght@400;600', 'Syne': 'wght@500;700',
+  // English body
+  'Inter': 'wght@400;500;600', 'Manrope': 'wght@400;500;600', 'DM Sans': 'wght@400;500;600', 'Plus Jakarta Sans': 'wght@400;500;600', 'Work Sans': 'wght@400;500;600', 'Source Sans 3': 'wght@400;500;600', 'Poppins': 'wght@400;500;600',
+  // Arabic
+  'IBM Plex Sans Arabic': 'wght@400;500;600;700', 'Cairo': 'wght@400;500;600;700', 'Tajawal': 'wght@400;500;700', 'Almarai': 'wght@400;700', 'Noto Kufi Arabic': 'wght@400;500;600;700', 'Readex Pro': 'wght@400;500;600;700', 'Rubik': 'wght@400;500;600;700', 'Alexandria': 'wght@400;500;600;700',
+  // Logo (Arabic display)
+  'Aref Ruqaa': 'wght@700', 'Reem Kufi': 'wght@700', 'Lalezar': '', 'Amiri': 'wght@700', 'El Messiri': 'wght@700', 'Marhey': 'wght@600', 'Rakkas': '',
+  // Handwritten notes
+  'Caveat': 'wght@600', 'Kalam': 'wght@400;700', 'Patrick Hand': '', 'Gloria Hallelujah': '', 'Shadows Into Light': '',
+};
+const TH = { bg: '#120f0c', surface: '#1a1612', line: '#2e2720', text: '#efe6d3', muted: '#9c917e', accent: '#e8a33d', accent_text: '#2a1a04', font_heading: 'Instrument Serif', font_body: 'Inter', font_arabic: 'IBM Plex Sans Arabic', font_logo: 'Aref Ruqaa', font_note: 'Caveat', radius: 22, heading_size: 100, logo_ar: 'إسماعيل', logo_en: 'Ismael', logo_image: '', ...Object.fromEntries(Object.entries(site.theme || {}).filter(([, v]) => v !== '' && v != null)) };
+const hex = (v, d) => (/^#[0-9a-fA-F]{3,8}$/.test(String(v || '').trim()) ? String(v).trim() : d);
+const famList = [...new Set([TH.font_heading, TH.font_body, TH.font_arabic, TH.font_logo, TH.font_note])];
+const fontsUrl = 'https://fonts.googleapis.com/css2?' + famList.map((f) => 'family=' + f.replace(/ /g, '+') + (FONTS[f] ? ':' + FONTS[f] : '')).join('&') + '&display=swap';
+const cssFont = (f) => `"${String(f).replace(/"/g, '')}"`;
+const lum = (h) => { const c = hex(h, '#000000').slice(1); const f = c.length === 3 ? c.split('').map((x) => x + x).join('') : c.slice(0, 6); const [r, g, bb] = [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16) / 255); return 0.2126 * r + 0.7152 * g + 0.0722 * bb; };
+const themeVars = `color-scheme:${lum(TH.bg) > 0.5 ? 'light' : 'dark'};--bg:${hex(TH.bg, '#120f0c')};--bg2:${hex(TH.surface, '#1a1612')};--line:${hex(TH.line, '#2e2720')};--ink:${hex(TH.text, '#efe6d3')};--mut:${hex(TH.muted, '#9c917e')};--acc:${hex(TH.accent, '#e8a33d')};--accink:${hex(TH.accent_text, '#2a1a04')};--f-head:${cssFont(TH.font_heading)};--f-body:${cssFont(TH.font_body)};--f-ar:${cssFont(TH.font_arabic)};--f-logo:${cssFont(TH.font_logo)};--f-note:${cssFont(TH.font_note)};--r:${Math.max(0, Math.min(40, Number(TH.radius) || 0))}px;--h1:${Math.max(60, Math.min(140, Number(TH.heading_size) || 100)) / 100}`;
+const logoHtml = (prefix) => (TH.logo_image ? `<img src="${prefix}${esc(String(TH.logo_image).replace(/^\//, ''))}" alt="${esc(TH.logo_en || TH.logo_ar)}">` : `${TH.logo_ar ? `<b>${esc(TH.logo_ar)}</b>` : ''}${TH.logo_en ? `<i>${esc(TH.logo_en)}</i>` : ''}`);
+
 const groups = site.work_groups || [];
 const workHtml = (prefix) => groups.map((g) => {
   const items = projects.filter((w) => !w.hidden && (w.group || 'automation') === g.id);
@@ -69,6 +92,8 @@ function render(lang) {
   const used = new Set();
   const secHtml = sectionList.map((s, i) => { if (s.type === 'custom') return customHtml(s, i, prefix); if (!blocks[s.type] || used.has(s.type)) return ''; used.add(s.type); return blocks[s.type]; }).join('');
   let h = tpl.replace('{{@sections}}', secHtml);
+  h = h.replace('{{@fonts_url}}', fontsUrl.replace(/&/g, '&amp;')).replace('{{@theme_vars}}', themeVars).replace('{{@theme_bg}}', hex(TH.bg, '#120f0c'));
+  h = h.split('{{@logo}}').join(logoHtml(prefix)).replace('{{@logo_label}}', esc((TH.logo_en || TH.logo_ar) + ' — home')).replace('{{@ghost}}', esc(TH.logo_ar || TH.logo_en));
   const nav = [['skills', 'nav_skills'], ['how', 'nav_approach'], ['work', 'nav_work']].filter(([id]) => shown.has(id)).map(([id, k]) => `<a href="#${id}">{{${k}}}</a>`).join('\n ');
   h = h.replace('{{@nav_links}}', nav).replace('{{@steps}}', stepsHtml);
   for (const [k, v] of Object.entries(site.text)) h = h.split(`{{${k}}}`).join(pair(v.en, v.ar, rich));
