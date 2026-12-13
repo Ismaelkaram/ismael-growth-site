@@ -51,6 +51,12 @@ content:
             fields:
               - { name: en, label: English, type: text }
               - { name: ar, label: Arabic, type: text }
+          - name: btn_hero_work
+            label: "Hero second button (see my work)"
+            type: object
+            fields:
+              - { name: en, label: English, type: string }
+              - { name: ar, label: Arabic, type: string }
           - name: status
             label: "Availability badge"
             type: object
@@ -165,8 +171,14 @@ content:
             fields:
               - { name: en, label: English, type: string }
               - { name: ar, label: Arabic, type: string }
-          - name: btn_book
-            label: "Book a call button"
+          - name: contact_text
+            label: "Contact — line under headline"
+            type: object
+            fields:
+              - { name: en, label: English, type: text }
+              - { name: ar, label: Arabic, type: text }
+          - name: btn_whatsapp
+            label: "WhatsApp button (hero + contact)"
             type: object
             fields:
               - { name: en, label: English, type: string }
@@ -242,6 +254,15 @@ content:
           - { name: title_ar, label: Title (Arabic), type: string }
           - { name: text_en, label: Short line (English), type: text }
           - { name: text_ar, label: Short line (Arabic), type: text }
+      - name: testimonials
+        label: "Testimonials (real quotes only — section hides when empty)"
+        type: object
+        list: true
+        fields:
+          - { name: quote_en, label: Quote (English), type: text }
+          - { name: quote_ar, label: Quote (Arabic), type: text }
+          - { name: who_en, label: "Who (English, e.g. Marketing Manager, training company, UAE)", type: string }
+          - { name: who_ar, label: Who (Arabic), type: string }
       - name: tools
         label: Tools
         type: object
@@ -260,6 +281,7 @@ content:
     fields:
       - { name: id, label: "ID (short, no spaces)", type: string }
       - { name: group, label: "Group ID (media, email, seo, automation)", type: string }
+      - { name: hidden, label: Hide from site, type: boolean }
       - name: status
         label: Status
         type: select
