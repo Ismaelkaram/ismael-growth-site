@@ -14,6 +14,47 @@ content:
         type: select
         options:
           values: [photo, illustration]
+      - name: sections
+        label: "Page sections — reorder, hide, delete or add (hero and contact always stay)"
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: "Section"
+            type: select
+            options:
+              values: [what, skills, tools, how, work, testimonials, custom]
+          - { name: show, label: Show on site, type: boolean, default: true }
+          - { name: id, label: "Custom only — short ID (no spaces, e.g. packages)", type: string }
+          - { name: label_en, label: "Custom — small label (English)", type: string }
+          - { name: label_ar, label: "Custom — small label (Arabic)", type: string }
+          - { name: title_en, label: "Custom — title (English)", type: string }
+          - { name: title_ar, label: "Custom — title (Arabic)", type: string }
+          - { name: text_en, label: "Custom — text (English)", type: text }
+          - { name: text_ar, label: "Custom — text (Arabic)", type: text }
+          - { name: image, label: "Custom — image (optional)", type: image }
+          - name: items
+            label: "Custom — cards (optional)"
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: "Icon (tabler.io/icons, optional)", type: string }
+              - { name: title_en, label: Title (English), type: string }
+              - { name: title_ar, label: Title (Arabic), type: string }
+              - { name: text_en, label: Text (English), type: text }
+              - { name: text_ar, label: Text (Arabic), type: text }
+          - { name: button_en, label: "Custom — button text (English, optional)", type: string }
+          - { name: button_ar, label: "Custom — button text (Arabic, optional)", type: string }
+          - { name: button_link, label: "Custom — button link (e.g. #contact or https://…)", type: string }
+      - name: steps
+        label: How I work — steps
+        type: object
+        list: true
+        fields:
+          - { name: title_en, label: Title (English), type: string }
+          - { name: title_ar, label: Title (Arabic), type: string }
+          - { name: text_en, label: Text (English), type: text }
+          - { name: text_ar, label: Text (Arabic), type: text }
       - name: contact
         label: Contact
         type: object
@@ -33,12 +74,6 @@ content:
         label: Page text
         type: object
         fields:
-          - name: now_label
-            label: "Header ticker label"
-            type: object
-            fields:
-              - { name: en, label: English, type: string }
-              - { name: ar, label: Arabic, type: string }
           - name: hero_title
             label: "Hero headline (wrap the accent word in <em>…</em>)"
             type: object
@@ -58,7 +93,7 @@ content:
               - { name: en, label: English, type: string }
               - { name: ar, label: Arabic, type: string }
           - name: status
-            label: "Availability badge"
+            label: "Availability (top bar on desktop, under the intro on phones)"
             type: object
             fields:
               - { name: en, label: English, type: string }
@@ -111,42 +146,6 @@ content:
             fields:
               - { name: en, label: English, type: string }
               - { name: ar, label: Arabic, type: string }
-          - name: step1_title
-            label: "Step 1 title"
-            type: object
-            fields:
-              - { name: en, label: English, type: string }
-              - { name: ar, label: Arabic, type: string }
-          - name: step1_text
-            label: "Step 1 text"
-            type: object
-            fields:
-              - { name: en, label: English, type: text }
-              - { name: ar, label: Arabic, type: text }
-          - name: step2_title
-            label: "Step 2 title"
-            type: object
-            fields:
-              - { name: en, label: English, type: string }
-              - { name: ar, label: Arabic, type: string }
-          - name: step2_text
-            label: "Step 2 text"
-            type: object
-            fields:
-              - { name: en, label: English, type: text }
-              - { name: ar, label: Arabic, type: text }
-          - name: step3_title
-            label: "Step 3 title"
-            type: object
-            fields:
-              - { name: en, label: English, type: string }
-              - { name: ar, label: Arabic, type: string }
-          - name: step3_text
-            label: "Step 3 text"
-            type: object
-            fields:
-              - { name: en, label: English, type: text }
-              - { name: ar, label: Arabic, type: text }
           - name: work_label
             label: "Work — label"
             type: object
@@ -221,13 +220,6 @@ content:
               - { name: ar, label: Arabic, type: string }
       - name: bubble_lines
         label: Speech bubble lines (rotate every 3 seconds)
-        type: object
-        list: true
-        fields:
-          - { name: en, label: English, type: string }
-          - { name: ar, label: Arabic, type: string }
-      - name: now_lines
-        label: '"Now:" ticker lines'
         type: object
         list: true
         fields:
