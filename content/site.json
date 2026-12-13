@@ -1,4 +1,23 @@
 {
+  "theme": {
+    "bg": "#120f0c",
+    "surface": "#1a1612",
+    "line": "#2e2720",
+    "text": "#efe6d3",
+    "muted": "#9c917e",
+    "accent": "#e8a33d",
+    "accent_text": "#2a1a04",
+    "font_heading": "Instrument Serif",
+    "font_body": "Inter",
+    "font_arabic": "IBM Plex Sans Arabic",
+    "font_logo": "Aref Ruqaa",
+    "font_note": "Caveat",
+    "radius": 22,
+    "heading_size": 100,
+    "logo_ar": "إسماعيل",
+    "logo_en": "Ismael",
+    "logo_image": ""
+  },
   "hero_visual": "photo",
   "seo": {
     "description_en": "Ismael Karam, Senior Growth Marketer based in Egypt. Media buying on Meta and LinkedIn, email marketing and deliverability, SEO, and marketing automation with n8n and Zoho CRM for companies in the GCC and remote.",
