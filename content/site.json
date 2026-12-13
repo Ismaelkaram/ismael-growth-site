@@ -1,9 +1,5 @@
 {
   "hero_visual": "photo",
-  "seo": {
-    "description_en": "Ismael Karam, Senior Growth Marketer based in Egypt. Media buying on Meta and LinkedIn, email marketing and deliverability, SEO, and marketing automation with n8n and Zoho CRM for companies in the GCC and remote.",
-    "description_ar": "إسماعيل كرم، مسوّق نمو أول مقيم في مصر. شراء الإعلانات على Meta وLinkedIn، التسويق بالبريد الإلكتروني وضمان الوصول، تحسين محركات البحث، وأتمتة التسويق بـ n8n وZoho CRM لشركات الخليج وعن بُعد."
-  },
   "contact": {
     "email": "ismael.karam000@gmail.com",
     "linkedin": "https://www.linkedin.com/in/ismael-karam-8ba6a7168/",
@@ -11,10 +7,14 @@
     "whatsapp_message_en": "Hi Ismael, I saw your portfolio and I'd like to talk about a project.",
     "whatsapp_message_ar": "مرحباً إسماعيل، شاهدت موقعك وأود التحدث عن مشروع."
   },
+  "seo": {
+    "description_en": "Ismael Karam, Senior Growth Marketer based in Egypt. Media buying on Meta and LinkedIn, email marketing and deliverability, SEO, and marketing automation with n8n and Zoho CRM for companies in the GCC and remote.",
+    "description_ar": "إسماعيل كرم، مسوّق نمو أول مقيم في مصر. شراء الإعلانات على Meta وLinkedIn، التسويق بالبريد الإلكتروني وضمان الوصول، تحسين محركات البحث، وأتمتة التسويق بـ n8n وZoho CRM لشركات الخليج وعن بُعد."
+  },
   "text": {
     "now_label": {
-      "en": "Now:",
-      "ar": "الآن:"
+      "en": "Open to new projects and roles",
+      "ar": "متاح لمشاريع وفرص جديدة"
     },
     "hero_title": {
       "en": "I build growth <em>systems</em> that bring B2B companies better leads.",
@@ -24,17 +24,9 @@
       "en": "Senior Growth Marketer based in Egypt, working with companies in the GCC and remotely. I connect Meta and LinkedIn ads, email, SEO and automation into one system that brings real conversations with buyers.",
       "ar": "مسوّق نمو أول مقيم في مصر، أعمل مع شركات في الخليج وعن بُعد. أربط إعلانات Meta وLinkedIn والبريد الإلكتروني وSEO والأتمتة في نظام واحد يجلب محادثات حقيقية مع المشترين."
     },
-    "btn_whatsapp": {
-      "en": "Message on WhatsApp",
-      "ar": "راسلني على واتساب"
-    },
     "btn_hero_work": {
       "en": "See my work",
       "ar": "شاهد أعمالي"
-    },
-    "status": {
-      "en": "Open to new projects and roles",
-      "ar": "متاح لمشاريع وفرص جديدة"
     },
     "bubble_hello": {
       "en": "Hello!",
@@ -111,6 +103,10 @@
     "contact_text": {
       "en": "I'm taking on new projects and roles. WhatsApp is the fastest way to reach me.",
       "ar": "متاح حالياً لمشاريع وفرص جديدة، والواتساب أسرع طريقة للتواصل معي."
+    },
+    "btn_whatsapp": {
+      "en": "Message on WhatsApp",
+      "ar": "راسلني على واتساب"
     },
     "btn_email": {
       "en": "Send email",
@@ -221,6 +217,40 @@
       "text_ar": "مسارات n8n تربط أدواتك، وتوجّه العملاء إلى Zoho CRM، وتستبدل التقارير اليدوية."
     }
   ],
+  "work_groups": [
+    {
+      "id": "media",
+      "icon": "speakerphone",
+      "title_en": "Media buying",
+      "title_ar": "شراء الإعلانات",
+      "text_en": "Paid campaigns on LinkedIn and Meta, built around the person who signs off, not the company.",
+      "text_ar": "حملات مدفوعة على LinkedIn وMeta، مبنية حول الشخص صاحب القرار وليس الشركة."
+    },
+    {
+      "id": "email",
+      "icon": "mail-check",
+      "title_en": "Email marketing & cold outreach",
+      "title_ar": "التسويق بالبريد والتواصل البارد",
+      "text_en": "Reply handling and lead-source tracking, so no reply or lead gets lost on the way to sales.",
+      "text_ar": "فرز الردود وتحديد مصدر كل عميل، حتى لا يضيع رد أو عميل في الطريق إلى المبيعات."
+    },
+    {
+      "id": "seo",
+      "icon": "search",
+      "title_en": "SEO & reporting",
+      "title_ar": "SEO والتقارير",
+      "text_en": "Weekly technical checks and one nightly data source behind every report.",
+      "text_ar": "فحص تقني أسبوعي ومصدر بيانات واحد يتحدّث كل ليلة وراء كل تقرير."
+    },
+    {
+      "id": "automation",
+      "icon": "robot",
+      "title_en": "AI & automation",
+      "title_ar": "الذكاء الاصطناعي والأتمتة",
+      "text_en": "Manual intake and sorting turned into workflows that run on their own.",
+      "text_ar": "تحويل الاستقبال والفرز اليدوي إلى مسارات تعمل وحدها."
+    }
+  ],
   "tools": [
     {
       "group_en": "Media buying",
@@ -266,40 +296,5 @@
         "WATI"
       ]
     }
-  ],
-  "work_groups": [
-    {
-      "id": "media",
-      "icon": "speakerphone",
-      "title_en": "Media buying",
-      "title_ar": "شراء الإعلانات",
-      "text_en": "Paid campaigns on LinkedIn and Meta, built around the person who signs off, not the company.",
-      "text_ar": "حملات مدفوعة على LinkedIn وMeta، مبنية حول الشخص صاحب القرار وليس الشركة."
-    },
-    {
-      "id": "email",
-      "icon": "mail-check",
-      "title_en": "Email marketing & cold outreach",
-      "title_ar": "التسويق بالبريد والتواصل البارد",
-      "text_en": "Reply handling and lead-source tracking, so no reply or lead gets lost on the way to sales.",
-      "text_ar": "فرز الردود وتحديد مصدر كل عميل، حتى لا يضيع رد أو عميل في الطريق إلى المبيعات."
-    },
-    {
-      "id": "seo",
-      "icon": "search",
-      "title_en": "SEO & reporting",
-      "title_ar": "SEO والتقارير",
-      "text_en": "Weekly technical checks and one nightly data source behind every report.",
-      "text_ar": "فحص تقني أسبوعي ومصدر بيانات واحد يتحدّث كل ليلة وراء كل تقرير."
-    },
-    {
-      "id": "automation",
-      "icon": "robot",
-      "title_en": "AI & automation",
-      "title_ar": "الذكاء الاصطناعي والأتمتة",
-      "text_en": "Manual intake and sorting turned into workflows that run on their own.",
-      "text_ar": "تحويل الاستقبال والفرز اليدوي إلى مسارات تعمل وحدها."
-    }
-  ],
-  "testimonials": []
+  ]
 }
