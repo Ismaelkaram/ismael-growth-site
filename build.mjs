@@ -4,7 +4,11 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } fr
 
 const site = JSON.parse(readFileSync('content/site.json', 'utf8'));
 const projects = JSON.parse(readFileSync('content/projects.json', 'utf8'));
-const tpl = readFileSync('template.html', 'utf8');
+const rawTpl = readFileSync('template.html', 'utf8');
+// Sections that can be shown, hidden and reordered from the dashboard (site.sections).
+const blocks = {};
+let tpl = rawTpl.replace(/<section id="(what|skills|tools|how|work|kind)">[\s\S]*?<\/section>\n?/g, (m, id) => { const first = !Object.keys(blocks).length; blocks[id === 'kind' ? 'testimonials' : id] = m; return first ? '{{@sections}}' : ''; });
+
 
 const iconCache = {};
 const iconSvg = (name) => {
@@ -47,9 +51,26 @@ const c = site.contact || {};
 const waNum = String(c.whatsapp || '').replace(/[^\d]/g, '');
 const waLink = (lang) => `https://wa.me/${waNum}?text=${encodeURIComponent(lang === 'ar' ? c.whatsapp_message_ar || '' : c.whatsapp_message_en || '')}`;
 
+const defaultSections = ['what', 'skills', 'tools', 'how', 'work', 'testimonials'].map((type) => ({ type }));
+const sectionList = (site.sections && site.sections.length ? site.sections : defaultSections).filter((s) => s && s.show !== false);
+const shown = new Set(sectionList.map((s) => s.type));
+const slug = (s, i) => 'sec-' + (String(s.id || '').toLowerCase().replace(/[^a-z0-9-]/g, '') || i);
+function customHtml(s, i, prefix) {
+  const items = (s.items || []).filter((x) => x.title_en || x.title_ar || x.text_en);
+  const img = s.image ? `<div class="cimg"><img src="${prefix}${esc(String(s.image).replace(/^\//, ''))}" alt="${esc(s.title_en || s.label_en || '')}" loading="lazy"></div>` : '';
+  const grid = items.length ? `<div class="sk">${items.map((x) => `<article>${x.icon ? `<i class="ti ti-${esc(x.icon)}" aria-hidden="true"></i>` : ''}<h3>${pair(x.title_en, x.title_ar)}</h3><p>${pair(x.text_en, x.text_ar)}</p></article>`).join('')}</div>` : '';
+  const btn = s.button_link ? `<a class="btn p cbtn" data-ev="custom_${esc(slug(s, i))}" href="${esc(s.button_link)}">${pair(s.button_en || 'Learn more', s.button_ar || 'اعرف المزيد')}</a>` : '';
+  return `<section id="${slug(s, i)}" class="cs"><div class="wrap">${s.label_en || s.label_ar ? `<h2 class="lab">${pair(s.label_en, s.label_ar)}</h2>` : ''}${s.title_en || s.title_ar ? `<h3 class="ct2">${pair(s.title_en, s.title_ar)}</h3>` : ''}${s.text_en || s.text_ar ? `<p class="ctx">${pair(s.text_en, s.text_ar)}</p>` : ''}${img}${grid}${btn}</div></section>\n`;
+}
+const stepsHtml = (site.steps || []).map((s) => `<div><b>${pair(s.title_en, s.title_ar)}</b><p>${pair(s.text_en, s.text_ar)}</p></div>`).join('');
+
 function render(lang) {
   const prefix = lang === 'ar' ? '../' : '';
-  let h = tpl;
+  const used = new Set();
+  const secHtml = sectionList.map((s, i) => { if (s.type === 'custom') return customHtml(s, i, prefix); if (!blocks[s.type] || used.has(s.type)) return ''; used.add(s.type); return blocks[s.type]; }).join('');
+  let h = tpl.replace('{{@sections}}', secHtml);
+  const nav = [['skills', 'nav_skills'], ['how', 'nav_approach'], ['work', 'nav_work']].filter(([id]) => shown.has(id)).map(([id, k]) => `<a href="#${id}">{{${k}}}</a>`).join('\n ');
+  h = h.replace('{{@nav_links}}', nav).replace('{{@steps}}', stepsHtml);
   for (const [k, v] of Object.entries(site.text)) h = h.split(`{{${k}}}`).join(pair(v.en, v.ar, rich));
   h = h.replace('{{@skills}}', skillsHtml).replace('{{@tools}}', toolsHtml).replace('{{@work}}', workHtml(prefix));
   const ill = site.hero_visual === 'illustration';
@@ -58,9 +79,10 @@ function render(lang) {
   h = h.replace('{{@whatsapp_btn}}', waNum ? `<a class="btn p" data-ev="whatsapp" href="${esc(waLink(lang))}"><i class="ti ti-brand-whatsapp"></i>${pair(site.text.btn_whatsapp.en, site.text.btn_whatsapp.ar)}</a>` : '');
   h = h.replace('{{@hero_wa}}', waNum ? `<a class="btn p" data-ev="hero_whatsapp" href="${esc(waLink(lang))}"><i class="ti ti-brand-whatsapp"></i>${pair(site.text.btn_whatsapp.en, site.text.btn_whatsapp.ar)}</a>` : '');
   const tl = (site.testimonials || []).filter((x) => x.quote_en || x.quote_ar);
-  h = h.replace('{{@testimonials}}', tl.length ? `<section id="kind"><div class="wrap"><h2 class="lab">${pair('What people say', 'ماذا يقولون')}</h2><div class="tst">${tl.map((x) => `<figure><blockquote>${pair(x.quote_en, x.quote_ar)}</blockquote><figcaption>${pair(x.who_en, x.who_ar)}</figcaption></figure>`).join('')}</div></div></section>` : '');
+  h = h.replace('{{@testimonials}}', tl.length ? `<div class="wrap"><h2 class="lab">${pair('What people say', 'ماذا يقولون')}</h2><div class="tst">${tl.map((x) => `<figure><blockquote>${pair(x.quote_en, x.quote_ar)}</blockquote><figcaption>${pair(x.who_en, x.who_ar)}</figcaption></figure>`).join('')}</div></div>` : '');
+  h = h.replace('<section id="kind"></section>\n', '');
   h = h.replace('{{@whatsapp_float}}', waNum ? `<a class="wa" data-ev="whatsapp_float" href="${esc(waLink(lang))}" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>` : '');
-  h = h.replace('/*SITE*/', JSON.stringify({ contact: { email: c.email }, bubble_lines: site.bubble_lines, now_lines: site.now_lines }).replace(/</g, '\\u003c'));
+  h = h.replace('/*SITE*/', JSON.stringify({ contact: { email: c.email }, bubble_lines: site.bubble_lines }).replace(/</g, '\\u003c'));
   h = h.replace(/<i class="ti ti-([a-z0-9-]+)"([^>]*)><\/i>/g, (m, n, rest) => `<i class="ti ti-${n}"${rest}>${iconSvg(n)}</i>`);
   if (/\{\{[@a-z_]+\}\}/.test(h)) throw new Error('Unfilled placeholder: ' + h.match(/\{\{[@a-z_]+\}\}/)[0]);
   if (lang === 'ar') {

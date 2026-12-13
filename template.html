@@ -70,7 +70,7 @@ section{border-top:1px solid var(--line);padding:96px 0}
 <style>
 header{position:sticky;top:0;z-index:20;background:rgba(18,15,12,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
-.now{display:flex;align-items:center;gap:8px;font:13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);white-space:nowrap;overflow:hidden}
+.now{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1;color:var(--ink);white-space:nowrap;overflow:hidden;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
 html[lang=ar] .now{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px}
 .now .d{width:7px;height:7px;border-radius:50%;background:#4ade80;flex:none;animation:pulse2 2s infinite}
 @keyframes pulse2{50%{opacity:.35}}
@@ -82,10 +82,11 @@ html[lang=ar] .now{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lang button:focus-visible{outline:2px solid var(--acc)}
 @media(max-width:700px){.now{display:none}}
+@media(min-width:701px){.status.mob{display:none}}
 </style>
 <header><div class="wrap">
  <a class="sig" href="#top" aria-label="Ismael — home"><b>إسماعيل</b><i>Ismael</i></a>
- <span class="now" aria-live="off"><span class="d"></span><b>{{now_label}}</b><span id="nowt"></span><span class="c"></span></span>
+ <span class="now"><span class="d"></span><span>{{status}}</span></span>
  <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-ar" aria-pressed="false">ع</button></div>
 </div></header>
 
@@ -134,7 +135,7 @@ html[lang=ar] .bub{border-radius:18px 18px 4px 18px}
    <h1>{{hero_title}}</h1>
    <p class="intro">{{hero_intro}}</p>
    <div class="hcta">{{@hero_wa}}<a class="btn" data-ev="hero_work" href="#work"><i class="ti ti-arrow-down"></i>{{btn_hero_work}}</a></div>
-   <span class="status"><span class="d"></span>{{status}}</span>
+   <span class="status mob"><span class="d"></span>{{status}}</span>
   </div>
   <div class="card">
    <span class="bub" id="bub">{{bubble_hello}}</span>
@@ -191,7 +192,7 @@ html[lang=ar] #what .big{font-family:"IBM Plex Sans Arabic",sans-serif;font-weig
 </div></section>
 
 <style>
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:s}
 .steps div{border-top:2px solid var(--acc);padding-top:24px}
 .steps b{display:block;font-size:22px;font-weight:500;margin-bottom:10px}
 .steps p{color:var(--mut);margin:0}
@@ -200,9 +201,7 @@ html[lang=ar] #what .big{font-family:"IBM Plex Sans Arabic",sans-serif;font-weig
 <section id="how"><div class="wrap">
  <h2 class="lab">{{how_label}}</h2>
  <div class="steps">
-  <div><b>{{step1_title}}</b><p>{{step1_text}}</p></div>
-  <div><b>{{step2_title}}</b><p>{{step2_text}}</p></div>
-  <div><b>{{step3_title}}</b><p>{{step3_text}}</p></div>
+  {{@steps}}
  </div>
 </div></section>
 
@@ -264,6 +263,13 @@ html[lang=ar] #what .big{font-family:"IBM Plex Sans Arabic",sans-serif;font-weig
 .tst figure{margin:0;border:1px solid var(--line);border-radius:20px;background:var(--bg2);padding:26px}
 .tst blockquote{margin:0;font-size:18px;line-height:1.6}
 .tst figcaption{margin-top:16px;color:var(--mut);font-size:14px}
+.cs .ct2{font-size:clamp(28px,3.6vw,44px);line-height:1.2;font-weight:400;max-width:22em}
+html[lang=en] .cs .ct2{font-family:"Instrument Serif",serif}
+.cs .ctx{color:var(--mut);font-size:17px;max-width:40em;margin-top:16px;white-space:pre-line}
+.cs .cimg{margin-top:28px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#171410}
+.cs .cimg img{display:block;width:100%;height:auto}
+.cs .sk{margin-top:32px}
+.cs .cbtn{margin-top:28px}
 #contact h2{font-size:clamp(40px,6vw,80px);line-height:1.05;max-width:12em}
 html[lang=ar] #contact h2{line-height:1.35}
 .ctxt{color:var(--mut);font-size:17px;max-width:34em;margin-top:20px}
@@ -278,7 +284,8 @@ html[lang=ar] #contact h2{line-height:1.35}
 footer{border-top:1px solid var(--line);padding:28px 0 120px;color:var(--mut);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
-{{@testimonials}}<section id="contact"><div class="wrap">
+<section id="kind">{{@testimonials}}</section>
+<section id="contact"><div class="wrap">
  <div class="lab">{{contact_label}}</div>
  <h2>{{contact_title}}</h2>
  <p class="ctxt">{{contact_text}}</p>
@@ -304,9 +311,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:520px){.dock a:not(.t){padding:10px 9px;font-size:12px}}
 </style>
 <nav class="dock" aria-label="Sections">
- <a href="#skills">{{nav_skills}}</a>
- <a href="#how">{{nav_approach}}</a>
- <a href="#work">{{nav_work}}</a>
+ {{@nav_links}}
  <a class="t" href="#contact"><img src="images/ismael-sm.webp" alt="" width="22" height="22">{{nav_talk}}</a>
 </nav>
 
@@ -325,12 +330,7 @@ if(matchMedia('(min-width:641px)').matches)document.querySelectorAll('details.mo
 addEventListener('scroll',reveal,{passive:true});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.w').forEach(w=>w.classList.add('on'));
 
-const nows={en:SITE.now_lines.map(x=>x.en),ar:SITE.now_lines.map(x=>x.ar)};
-const nt=document.getElementById('nowt');let ni=0,nc=0,del=false;
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function type(){const arr=nows[root.lang]||nows.en,s=arr[ni%arr.length];if(still){nt.textContent=s;return setTimeout(()=>{ni++;type()},3500)}
-if(!del){nc++;nt.textContent=s.slice(0,nc);if(nc>=s.length){del=true;return setTimeout(type,1800)}}else{nc--;nt.textContent=s.slice(0,nc);if(nc<=0){del=false;ni++}}setTimeout(type,del?28:55)}
-type();
+let nc=0,del=false;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const lines=SITE.bubble_lines.map(x=>[x.en,x.ar]);
 const bub=document.getElementById('bub');let li=0;
