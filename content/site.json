@@ -289,9 +289,9 @@
         "Apollo",
         "Mailchimp",
         "Brevo",
-        "Zoho Campaigns",
         "SendGrid",
-        "AWS SES"
+        "AWS SES",
+        "Zoho Campaigns"
       ]
     },
     {
